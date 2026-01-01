@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Woosh Cafe Ops Assistant</title>
+    
+    <!-- Google Fonts -->
+    <!-- Removed Noto Serif TC. Added Playfair Display for English titles only. All Chinese falls back to Noto Sans TC. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -19,7 +26,10 @@
               }
             },
             fontFamily: {
-              sans: ['Helvetica Neue', 'Arial', 'sans-serif'],
+              // Main font stack: English Inter -> Chinese Noto Sans TC -> System Sans
+              sans: ['Inter', 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', 'sans-serif'],
+              // Title font stack: English Playfair -> Chinese Noto Sans TC (Forces Heiti even in Serif sections)
+              serif: ['Playfair Display', 'Noto Sans TC', 'Microsoft JhengHei', 'sans-serif'],
             }
           }
         }
@@ -29,6 +39,10 @@
       body {
         background-color: #fdfbf7;
         color: #44403c;
+        /* Ensure font application */
+        font-family: 'Inter', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
       }
       /* Custom scrollbar for cleaner look */
       ::-webkit-scrollbar {
@@ -43,6 +57,15 @@
       }
       ::-webkit-scrollbar-thumb:hover {
         background: #a8a29e;
+      }
+      
+      /* Hide scrollbar for category pills but allow scroll */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
       }
     </style>
   <script type="importmap">
